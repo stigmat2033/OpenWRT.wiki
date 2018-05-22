@@ -1,0 +1,43 @@
+# Preparation
+Install dnsmasq package:
+<pre><code>apt-get install dnsmasq</code></pre>
+Pull images and configure dnsmasq:
+<pre><code>#!/bin/bash
+dirpath="/tmp/tftp"
+repo="https://downloads.openwrt.org/releases/17.01.4/targets/ar71xx/mikrotik/"
+ramfs="lede-17.01.4-ar71xx-mikrotik-vmlinux-initramfs.elf"
+sysupgrade="lede-17.01.4-ar71xx-mikrotik-nand-large-squashfs-sysupgrade.bin"
+address="192.168.1.2"
+range="192.168.1.3,192.168.1.100"
+interface="ens33"
+if [ -d $dirpath ]; then
+    echo $dirpath' directory exists'
+else
+    if mkdir $dirpath ; then
+        echo $dirpath' created'
+    else
+        echo $dirpath' unable to create directory'
+        exit 1
+    fi
+fi
+cd $dirpath
+wget -c $repo$ramfs || exit 1
+wget -c $repo$sysupgrade || exit 1
+chmod -R 777 $dirpath || exit 1
+service dnsmasq stop || exit 1
+ifconfig $interface $address up || exit 1
+dnsmasq -i $interface --dhcp-range=$range --dhcp-boot=$ramfs --enable-tftp --tftp-root=$dirpath -d -log-dhcp --bootp-dynamic
+</code></pre>
+# Boot into OpenWRT
+Plug ethernet cable from server to eth0(WAN) port on Mikrotik
+Unplug Mikrotik power jack
+Hold reset button and plug power jack back in
+Wait till "Action" LED flash
+Release reset button
+# Install OpenWRT
+Plug ethernet cable to eth1,2...(not to WAN) port on Mikrotik
+Go to 192.168.1.1 web page
+Go to System->Backup / Flash Firmware
+In "Flash new firmware image" select image "/tmp/tftp/lede-17.01.4-ar71xx-mikrotik-nand-large-squashfs-sysupgrade.bin"
+Uncheck "Keep settings"
+Press "Flash Image"
