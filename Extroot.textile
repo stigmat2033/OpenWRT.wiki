@@ -1,0 +1,30 @@
+# Preparation
+Install packages:
+<pre><code>opkg update
+opkg install block-mount kmod-fs-ext4 kmod-usb-storage-extras fstools</code></pre>
+If opkg fails to install kmod-usb-storage-extras:
+<pre><code>opkg install kmod-usb-core</code></pre>
+# Create partitions
+For exaple:
+/dev/sda1 - overlay (ext4)
+/dev/sda2 - swap
+Copy current /root to new overlay
+<pre><code>mount /dev/sda1 /mnt ; tar -C /overlay -cvf - . | tar -C /mnt -xf - ; umount /mnt</code></pre>
+# Create fstab (or configure mount points via LuCI web interface)
+<pre><code>block detect > /etc/config/fstab</code></pre>
+Edit fstab file. Exaple:
+<pre><code>config 'global'
+        option  anon_swap       '0'
+        option  anon_mount      '0'
+        option  auto_swap       '1'
+        option  auto_mount      '1'
+        option  delay_root      '5'
+        option  check_fs        '0'
+config 'mount'
+        option  target  '/overlay'
+        option  uuid    'c91232a0-c50a-4eae-adb9-14b4d3ce3de1'
+        option  fstype  'ext4'
+        option  enabled '1'
+config 'swap'
+        option  uuid    '08b4f0a3-f7ab-4ee1-bde9-55fc2481f355'
+        option  enabled '1'</code></pre>
