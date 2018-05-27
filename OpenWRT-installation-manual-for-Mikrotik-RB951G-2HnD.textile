@@ -10,16 +10,8 @@ sysupgrade="lede-17.01.4-ar71xx-mikrotik-nand-large-squashfs-sysupgrade.bin"
 address="192.168.1.2"
 range="192.168.1.3,192.168.1.100"
 interface="ens33"
-if [ -d $dirpath ]; then
-    echo $dirpath' directory exists'
-else
-    if mkdir $dirpath ; then
-        echo $dirpath' created'
-    else
-        echo $dirpath' unable to create directory'
-        exit 1
-    fi
-fi
+rm -rf $dirpath || exit 1
+mkdir -p $dirpath || exit 1
 cd $dirpath
 wget -c $repo$ramfs || exit 1
 wget -c $repo$sysupgrade || exit 1
