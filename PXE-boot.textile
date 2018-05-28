@@ -30,8 +30,7 @@ localboot 0" >> /srv/tftp/pxelinux.cfg/default
 
 echo 'done'</code></pre>
 2. Enable tftp server
-Change or add the following lines to /etc/config/dhcp file at the bottom of the section “config dnsmasq”:
+Change or add the following lines to /etc/config/dhcp file at the bottom of the section “config dnsmasq” or make the same changes via LuCI web interface:
 <pre><code>option enable_tftp '1'
 option dhcp_boot 'pxelinux.0'
 option tftp_root '/srv/tftp'</code></pre>
-or make the same changes via LuCI web interface
