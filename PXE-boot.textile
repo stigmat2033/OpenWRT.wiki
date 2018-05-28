@@ -2,6 +2,7 @@
 <pre><code>#!/bin/bash
 
 rm -rf /tmp/syslinux || exit 1
+rm -rf /srv/tftp || exit 1
 mkdir -p /tmp/syslinux || exit 1
 mkdir -p /srv/tftp/pxelinux.cfg || exit 1
 cd /tmp/syslinux
