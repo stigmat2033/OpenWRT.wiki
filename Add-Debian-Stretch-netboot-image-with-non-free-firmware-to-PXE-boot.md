@@ -32,19 +32,19 @@ scp /tmp/tftp/image/debian-installer/amd64/initrd.new.gz user@OpenWRT:/srv/tftp/
 4. Add PXE Menu labels
 Change /srv/tftp/pxelinux.cfg/default. Example:
 <pre><code>echo "
-label Debian Stretch x64
-menu label Debian Stretch x64
+label Debian x64
+menu label Debian x64
 kernel vesamenu.c32
 append pxelinux.cfg/debian.menu" >> /srv/tftp/pxelinux.cfg/default</code></pre>
 Add new menu:
-<pre><code>echo "menu title Debian Stretch x64
+<pre><code>echo "menu title Debian x64
 
 label Return
 menu label Return
 kernel vesamenu.c32
 append pxelinux.cfg/default
 
-label Debian Stretch x64 manual
-menu label Debian Stretch x64 manual
+label Debian x64 manual
+menu label Debian x64 manual
 kernel images/debian/linux
 append initrd=images/debian/initrd.gz" >> /srv/tftp/pxelinux.cfg/debian.menu</code></pre>
